@@ -64,7 +64,21 @@ def setup():
             _configured = True
             return
 
-    # 4. 下載 NotoSansCJK 並直接載入字型檔
+    # 4. 載入專案內建字型檔（msjh.ttc 或 NotoSansCJK）
+    fonts_dir = Path(__file__).parent.parent / "fonts"
+    for fname in ["msjh.ttc", "NotoSansCJKtc-Regular.otf"]:
+        fpath = fonts_dir / fname
+        if fpath.exists():
+            try:
+                fm.fontManager.addfont(str(fpath))
+                prop = fm.FontProperties(fname=str(fpath))
+                matplotlib.rcParams["font.family"] = prop.get_name()
+                _configured = True
+                return
+            except Exception as e:
+                logger.warning(f"Font load failed ({fname}): {e}")
+
+    # 5. 下載 NotoSansCJK
     font_path = _download_font()
     if font_path and font_path.exists():
         try:
