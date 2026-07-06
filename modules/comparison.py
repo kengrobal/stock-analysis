@@ -18,14 +18,8 @@ COLORS = ["#1565C0", "#E53935", "#2E7D32", "#F57C00", "#6A1B9A"]
 
 
 def _ensure_font():
-    import matplotlib.font_manager as fm
-    candidates = ["Microsoft JhengHei", "Microsoft YaHei", "SimHei", "Noto Sans CJK TC"]
-    available = {f.name for f in fm.fontManager.ttflist}
-    for font in candidates:
-        if font in available:
-            matplotlib.rcParams["font.family"] = font
-            break
-    matplotlib.rcParams["axes.unicode_minus"] = False
+    from modules.chart_font import setup
+    setup()
 
 
 def make_price_comparison_chart(

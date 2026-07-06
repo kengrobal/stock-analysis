@@ -66,7 +66,8 @@ _FONT_CONFIGURED = False
 def _ensure_font():
     global _FONT_CONFIGURED
     if not _FONT_CONFIGURED:
-        _setup_chinese_matplotlib()
+        from modules.chart_font import setup
+        setup()
         _FONT_CONFIGURED = True
 
 

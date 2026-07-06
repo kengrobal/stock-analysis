@@ -141,14 +141,8 @@ def fetch_eps(stock_id: str, market_type: str = "上市") -> dict:
 
 
 def _ensure_font():
-    import matplotlib.font_manager as fm
-    candidates = ["Microsoft JhengHei", "Microsoft YaHei", "SimHei", "Noto Sans CJK TC"]
-    available = {f.name for f in fm.fontManager.ttflist}
-    for font in candidates:
-        if font in available:
-            matplotlib.rcParams["font.family"] = font
-            break
-    matplotlib.rcParams["axes.unicode_minus"] = False
+    from modules.chart_font import setup
+    setup()
 
 
 def make_eps_chart(eps_data: dict, company_name: str) -> io.BytesIO | None:

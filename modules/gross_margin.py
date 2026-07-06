@@ -23,14 +23,8 @@ _REVENUE_KEYS = ["Revenue", "營業收入合計", "營業收入", "收入合計"
 
 
 def _ensure_font():
-    import matplotlib.font_manager as fm
-    candidates = ["Microsoft JhengHei", "Microsoft YaHei", "SimHei", "Noto Sans CJK TC"]
-    available = {f.name for f in fm.fontManager.ttflist}
-    for font in candidates:
-        if font in available:
-            matplotlib.rcParams["font.family"] = font
-            break
-    matplotlib.rcParams["axes.unicode_minus"] = False
+    from modules.chart_font import setup
+    setup()
 
 
 def _pick(df: pd.DataFrame, keys: list[str]) -> pd.DataFrame | None:

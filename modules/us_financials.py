@@ -16,14 +16,8 @@ logger = logging.getLogger(__name__)
 
 
 def _ensure_font():
-    import matplotlib.font_manager as fm
-    candidates = ["Microsoft JhengHei", "Microsoft YaHei", "SimHei", "Arial"]
-    available = {f.name for f in fm.fontManager.ttflist}
-    for font in candidates:
-        if font in available:
-            matplotlib.rcParams["font.family"] = font
-            break
-    matplotlib.rcParams["axes.unicode_minus"] = False
+    from modules.chart_font import setup
+    setup()
 
 
 def _get_income_stmt(ticker_str: str) -> pd.DataFrame:
