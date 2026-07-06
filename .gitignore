@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.env
+
+# Output PDFs (不上傳產生的報告)
+output/
+
+# IDE
+.vscode/
+.idea/
+
+# Claude
+.claude/
